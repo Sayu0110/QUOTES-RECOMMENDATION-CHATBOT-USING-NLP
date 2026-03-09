@@ -1,0 +1,41 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+
+- intent: motivation
+  examples: |
+    - I need motivation
+    - inspire me
+    - I feel low
+    - give me motivational quote
+
+- intent: love
+  examples: |
+    - give me love quote
+    - something romantic
+    - love message
+
+- intent: success
+  examples: |
+    - success quote
+    - how to be successful
+    - give success advice
+
+- intent: humor
+  examples: |
+    - tell me something funny
+    - joke
+    - make me laugh
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbyehi
+    - see you
+
+    

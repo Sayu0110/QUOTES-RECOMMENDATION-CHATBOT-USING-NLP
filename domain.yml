@@ -1,0 +1,23 @@
+version: "3.1"
+
+intents:
+  - greet
+  - motivation
+  - love
+  - success
+  - humor
+  - goodbye
+
+responses:
+  utter_greet:
+    - text: "Hello! 😊 What type of quote do you need? (motivation, love, success, humor)"
+
+  utter_goodbye:
+    - text: "Goodbye! Stay positive ✨"
+
+actions:
+  - action_give_quote
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

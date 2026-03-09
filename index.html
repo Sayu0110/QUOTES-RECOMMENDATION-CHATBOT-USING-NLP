@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quotes Chatbot</title>
+</head>
+<body>
+    <h2>Quotes Recommendation Chatbot</h2>
+
+    <input type="text" id="message" placeholder="Type your message">
+    <button onclick="sendMessage()">Send</button>
+
+    <div id="chatbox"></div>
+
+<script>
+async function sendMessage() {
+    const message = document.getElementById("message").value;
+
+    const response = await fetch("http://localhost:5005/webhooks/rest/webhook", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            sender: "user",
+            message: message
+        })
+    });
+
+    const data = await response.json();
+
+    const chatbox = document.getElementById("chatbox");
+    chatbox.innerHTML += "<p><b>You:</b> " + message + "</p>";
+    chatbox.innerHTML += "<p><b>Bot:</b> " + data[0].text + "</p>";
+}
+</script>
+
+</body>
+</html>
